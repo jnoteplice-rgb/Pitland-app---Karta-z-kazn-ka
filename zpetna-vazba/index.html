@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zpětná vazba na Jirku (JNO) – anonymní dotazník</title>
+<style>
+  :root {
+    --bg: #f4f2ee; --paper: #ffffff; --ink: #1c1c1a; --muted: #6a675f;
+    --line: #e2ded5; --accent: #d9480f; --accent-soft: #fff1e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { margin-bottom: 20px; }
+  .tag {
+    display: inline-block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 6px;
+  }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; margin: 32px 0 10px; color: var(--muted); }
+  .intro {
+    background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 14px 16px; margin: 0;
+  }
+  .intro p { margin: 0 0 8px; }
+  .intro p:last-child { margin: 0; }
+  .legend { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+  .q {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; margin-bottom: 8px; break-inside: avoid;
+  }
+  .q p { margin: 0 0 10px; }
+  .q .n { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .scale { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .scale label { cursor: pointer; }
+  .scale input { position: absolute; opacity: 0; pointer-events: none; }
+  .scale span {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 40px; height: 40px; padding: 0 10px;
+    border: 1.5px solid var(--line); border-radius: 8px; font-weight: 600; background: #fff;
+  }
+  .scale .na span { font-weight: 400; font-size: 13px; color: var(--muted); }
+  .scale input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .scale input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  textarea {
+    width: 100%; min-height: 84px; resize: vertical; font: inherit; color: inherit;
+    border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+  }
+  .q.miss { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+  button {
+    font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px; padding: 10px 16px;
+    border: 1.5px solid var(--ink); background: var(--ink); color: #fff;
+  }
+  button.ghost { background: transparent; color: var(--ink); }
+  .note { font-size: 14px; color: var(--muted); }
+  .internal {
+    margin-top: 48px; background: var(--accent-soft); border: 1px dashed var(--accent);
+    border-radius: 8px; padding: 16px 18px;
+  }
+  .internal h2 { margin-top: 0; color: var(--accent); }
+  .internal h3 { font-size: 16px; margin: 18px 0 6px; }
+  .internal ol, .internal ul { margin: 0; padding-left: 22px; }
+  .internal li { margin-bottom: 6px; }
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .wrap { padding: 0; max-width: none; }
+    .internal, .bar { display: none; }
+    .q, .intro { border-color: #999; }
+    .scale span { min-width: 30px; height: 26px; border-color: #666; }
+    .scale input:checked + span { background: #fff; color: var(--ink); border-color: #666; }
+    textarea { min-height: 70px; border-color: #666; }
+    h1 { font-size: 20px; }
+    h2 { margin-top: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="tag">Pitland · anonymní dotazník · prosinec 2026</div>
+    <h1>Zpětná vazba na Jirku (JNO)</h1>
+    <div class="intro">
+      <p>Chceme v Pitlandu zavést pravidelnou zpětnou vazbu – od zákazníků i mezi sebou. Začínám u sebe.</p>
+      <p>Ukládá se jen to, co vyplníš. Žádné jméno, e-mail ani čas odeslání. Vyhodnocuje se až od 5 odpovědí a jen jako souhrn. Komentáře se přeformulují, aby nešlo poznat, kdo je psal. Do 14 dnů vám řeknu, co jsem slyšel a co změním.</p>
+      <p>Vyplnění je dobrovolné a zabere 5–7 minut.</p>
+    </div>
+    <p class="legend"><strong>Škála:</strong> 1 = vůbec nesouhlasím · 5 = úplně souhlasím · „nevím“ = nemůžu posoudit</p>
+  </header>
+
+  <form id="form"></form>
+
+  <div class="bar" id="bar">
+    <button type="button" id="send">Odeslat anonymně</button>
+    <span class="note" id="msg" role="status"></span>
+  </div>
+
+  <div class="intro" id="done" hidden>
+    <p><strong>Díky, odpověď je uložená.</strong></p>
+    <p>Stránku můžeš zavřít.</p>
+  </div>
+
+
+</div>
+
+<script>
+  var sections = [
+    ["A. Zadání a očekávání", [
+      "Vím, co ode mě Jirka čeká.",
+      "Vím, podle čeho pozná, že svou práci dělám dobře.",
+      "Když Jirka něco zadá, je jasné, co je hotovo a do kdy."
+    ]],
+    ["B. Rozhovory a zpětná vazba", [
+      "Od Jirky dostávám zpětnou vazbu, která je konkrétní a dá se použít.",
+      "Když spolu mluvíme, mám prostor říct svůj pohled a Jirka ho bere vážně.",
+      "Jirka mi řekne i to, co se mi povedlo, nejen co zlepšit."
+    ]],
+    ["C. Férovost a důvěra", [
+      "Můžu Jirkovi říct, že s něčím nesouhlasím, a nebojím se následků.",
+      "Jirka rozhoduje férově a vysvětlí proč.",
+      "Co Jirka slíbí, to platí."
+    ]],
+    ["D. Tlak a tempo", [
+      "Nároky, které na mě Jirka klade, se dají dlouhodobě zvládat.",
+      "Změny a nové nápady přicházejí tempem, které stíhám vstřebat.",
+      "Jirka respektuje můj čas mimo práci."
+    ]],
+    ["E. Dostupnost", [
+      "Když od Jirky něco potřebuju, dostanu odpověď včas.",
+      "Vím, s čím jít za Jirkou a s čím za Pitland Leaderem nebo Samcem.",
+      "I s appkami a AI mám s Jirkou dost osobního kontaktu."
+    ]],
+    ["F. Celkově", [
+      "Pod Jirkovým vedením se mi pracuje dobře."
+    ]]
+  ];
+  var open = [
+    "Co má Jirka dělat dál, protože to funguje?",
+    "Co má Jirka přestat dělat nebo dělat jinak?",
+    "Co od Jirky potřebuješ a nedostáváš?"
+  ];
+
+  var form = document.getElementById("form");
+  var n = 0;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function question(text) {
+    n++;
+    var box = el("div", "q");
+    var p = el("p");
+    p.appendChild(el("span", "n", n + "."));
+    p.appendChild(document.createTextNode(text));
+    box.appendChild(p);
+    return box;
+  }
+
+  sections.forEach(function (s) {
+    form.appendChild(el("h2", null, s[0]));
+    s[1].forEach(function (text) {
+      var box = question(text);
+      var scale = el("div", "scale");
+      ["1", "2", "3", "4", "5", "nevím"].forEach(function (v) {
+        var label = el("label", v === "nevím" ? "na" : null);
+        var input = document.createElement("input");
+        input.type = "radio"; input.name = "q" + n; input.value = v;
+        label.appendChild(input);
+        label.appendChild(el("span", null, v));
+        scale.appendChild(label);
+      });
+      box.appendChild(scale);
+      form.appendChild(box);
+    });
+  });
+
+  form.appendChild(el("h2", null, "Otevřené otázky (stačí jedna věta)"));
+  open.forEach(function (text) {
+    var box = question(text);
+    var ta = document.createElement("textarea");
+    ta.name = "q" + n;
+    ta.maxLength = 1000;
+    ta.setAttribute("aria-label", text);
+    box.appendChild(ta);
+    form.appendChild(box);
+  });
+
+  var API = "https://dltopsftcmkxqrcobgrc.supabase.co/rest/v1/zv_jno_odpovedi";
+  var KEY = "sb_publishable_oP_ubtkXh67aMvh2gfWZ4w_Sz9_uOG2";
+  var SCALED = 16, TOTAL = 19, FLAG = "zv-jno-2026-12";
+  var msg = document.getElementById("msg");
+  var btn = document.getElementById("send");
+
+  function finish() {
+    form.hidden = true;
+    document.getElementById("bar").hidden = true;
+    document.getElementById("done").hidden = false;
+    window.scrollTo(0, 0);
+  }
+  try { if (localStorage.getItem(FLAG)) finish(); } catch (e) {}
+
+  btn.addEventListener("click", function () {
+    var data = {}, first = null, i;
+    var boxes = form.querySelectorAll(".q");
+    for (i = 1; i <= TOTAL; i++) {
+      var box = boxes[i - 1];
+      box.classList.remove("miss");
+      if (i <= SCALED) {
+        var c = form.querySelector('input[name="q' + i + '"]:checked');
+        if (c) { data["q" + i] = c.value; }
+        else { box.classList.add("miss"); if (!first) first = box; }
+      } else {
+        var t = form.querySelector('textarea[name="q' + i + '"]').value.trim();
+        if (t) data["q" + i] = t;
+      }
+    }
+    if (first) {
+      msg.textContent = "Chybí odpověď u zvýrazněných otázek. Když nevíš, zvol „nevím“.";
+      first.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    btn.disabled = true;
+    msg.textContent = "Odesílám…";
+    fetch(API, {
+      method: "POST",
+      headers: { "apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify({ kolo: "2026-12", odpovedi: data })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      try { localStorage.setItem(FLAG, "1"); } catch (e) {}
+      finish();
+    }).catch(function () {
+      btn.disabled = false;
+      msg.textContent = "Nepodařilo se odeslat. Zkontroluj připojení a zkus to znovu.";
+    });
+  });
+</script>
+</body>
+</html>
