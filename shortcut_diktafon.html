@@ -2,57 +2,30 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diktafon → Drive</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<title>Pitland – nahrává se jinde</title>
+<link rel="manifest" href="nahravky-manifest.json">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,system-ui,sans-serif;background:#f8f9fa;color:#202124;padding:16px;max-width:520px;margin:0 auto}
-h1{font-size:20px;margin-bottom:16px}
-.s{background:#fff;border:1px solid #dadce0;border-radius:12px;padding:16px;margin-bottom:12px}
-.s h2{font-size:16px;margin-bottom:8px}
-.n{background:#1a73e8;color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-right:6px}
-.d{color:#5f6368;font-size:13px;margin-top:4px}
-.u{background:#1a1a2e;color:#e0e0e0;border-radius:8px;padding:10px;font-family:monospace;font-size:10.5px;word-break:break-all;margin:8px 0;line-height:1.5}
-.w{background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:10px;font-size:13px;margin:8px 0}
-.ok{background:#e6f4ea;border:1px solid #1e8e3e;border-radius:8px;padding:10px;font-size:13px;margin:8px 0}
-.f{text-align:center;color:#5f6368;font-size:11px;margin-top:16px}
-b{color:#1a73e8}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:#111;color:#fff;font:17px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main{width:100%;max-width:420px}
+img{display:block;height:36px;width:auto;margin-bottom:36px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin-bottom:16px;text-wrap:balance}
+p{color:#c9c9c9;margin-bottom:28px}
+a{display:block;padding:16px 20px;border-radius:14px;background:#c8ff00;color:#111;font-weight:700;text-align:center;text-decoration:none}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+small{display:block;margin-top:24px;color:#8f8f8f;font-size:14px}
 </style>
 </head>
 <body>
-
-<h1>Diktafon → Google Drive</h1>
-
-<div class="s">
-<h2><span class="n">1</span> Nova zkratka</h2>
-<p>Zkratky → <b>+</b> → pojmenuj <b>Uloz na Drive</b></p>
-<p class="d">Info (i) → zapni <b>Zobrazit v listu sdileni</b> → typy: Soubory, Media</p>
-</div>
-
-<div class="s">
-<h2><span class="n">2</span> Pridej 3 akce (presne v tomto poradi!)</h2>
-
-<p><b>Akce 1: Kodovat v Base64</b></p>
-<div class="ok">✅ Vstup nechej jak je — automaticky pouzije nahravku z Diktafonu</div>
-
-<p style="margin-top:12px"><b>Akce 2: Ziskat podrobnosti o souboru</b></p>
-<p class="d">Ziskat: <b>Nazev</b></p>
-<div class="w">⚠️ Klikni na vstup a rucne zmen na <b>Vstup zkratky</b> (ne na "Base64"!)</div>
-
-<p style="margin-top:12px"><b>Akce 3: Ziskat obsah z URL</b></p>
-<p class="d">URL (cele na jeden radek):</p>
-<div class="u">https://pitland-audio-upload-594416407814.europe-west1.run.app?type=diktafon</div>
-<p class="d">Metoda: <b>POST</b> · Telo: <b>Soubor</b> (File) → vyber <b>Vysledek Base64</b> (z Akce 1)</p>
-<div class="w">⚠️ Na konec URL pripoj <b>&name=</b> a klikni na promennou <b>Podrobnosti o souboru</b> (z Akce 2)</div>
-</div>
-
-<div class="s">
-<h2><span class="n">3</span> Hotovo</h2>
-<p>Diktafon → vyber nahravku → Sdilet → <b>Uloz na Drive</b></p>
-<p class="d">Ulozi se jako: 2026-03-28 - Nazev zaznamu.m4a</p>
-</div>
-
-<div class="f">Pitland · Diktafon → Drive · v4 (Cloud Function)</div>
-
+<main>
+<img src="pitland_logo.png" alt="Pitland">
+<h1>Tady už se nenahrává</h1>
+<p>Briefingy, debriefingy, porady a rozhovory 1:1 se nahrávají přes Plaud a provozní appku. Z téhle stránky by se nahrávka nikam neodeslala.</p>
+<a href="https://pitland-provoz.vercel.app/">Otevřít provozní appku</a>
+<small>Máš tuhle appku na ploše telefonu? Můžeš ji smazat.</small>
+</main>
 </body>
 </html>
